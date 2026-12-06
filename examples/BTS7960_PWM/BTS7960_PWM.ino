@@ -5,44 +5,63 @@ Licensed under the Apache License, Version 2.0 (the "License"); you may not use 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License
  ****************************************************/
 
-// PINOUT
-// L_EN -> 8
-// R_EN -> 8
-// L_PWM -> 9
-// R_PWM -> 10
- 
-#include "BTS7960.h"
+// Wire both L_EN and R_EN to EN_PIN. Use an external motor supply and common GND.
+#include <BTS7960.h>
 
-const uint8_t EN = 8;
-const uint8_t L_PWM = 9;
-const uint8_t R_PWM = 10;
+#if defined(ARDUINO_ARCH_ESP32)
+const uint8_t EN_PIN = 25;
+const uint8_t LEFT_PWM_PIN = 26;
+const uint8_t RIGHT_PWM_PIN = 27;
+#elif defined(ARDUINO_ARCH_ESP8266)
+const uint8_t EN_PIN = 5;          // NodeMCU D1
+const uint8_t LEFT_PWM_PIN = 4;    // NodeMCU D2
+const uint8_t RIGHT_PWM_PIN = 14;  // NodeMCU D5
+#else
+const uint8_t EN_PIN = 8;
+const uint8_t LEFT_PWM_PIN = 9;
+const uint8_t RIGHT_PWM_PIN = 10;
+#endif
 
-BTS7960 motorController(EN, L_PWM, R_PWM);
-
-void setup() 
+void setup()
 {
+#if defined(ARDUINO_ARCH_ESP8266)
+  analogWriteRange(255);  // Also supports ESP8266 cores older than 3.0.
+#endif
 }
 
-void loop() 
+void loop()
 {
+  // A local static object configures the GPIO after the Arduino core starts.
+  static BTS7960 motorController(EN_PIN, LEFT_PWM_PIN, RIGHT_PWM_PIN);
+  motorController.Disable();
+  motorController.Stop();
   motorController.Enable();
 
-  for(int speed = 0 ; speed < 255; speed+=10)
+  for (int duty = 0; duty <= 255; duty += 5)
   {
-	motorController.TurnLeft(speed);
-	delay(100);
-  }  
-
-  motorController.Stop();
-  
-  for(int speed = 255 ; speed > 0; speed-=10)
+    motorController.TurnLeft(static_cast<uint8_t>(duty));
+    delay(30);
+  }
+  for (int duty = 255; duty >= 0; duty -= 5)
   {
-	motorController.TurnLeft(speed);
-	delay(100);
-  }  
+    motorController.TurnLeft(static_cast<uint8_t>(duty));
+    delay(30);
+  }
   motorController.Stop();
+  delay(1000);  // Let the motor stop before reversing; adapt to your load.
 
+  for (int duty = 0; duty <= 255; duty += 5)
+  {
+    motorController.TurnRight(static_cast<uint8_t>(duty));
+    delay(30);
+  }
+  for (int duty = 255; duty >= 0; duty -= 5)
+  {
+    motorController.TurnRight(static_cast<uint8_t>(duty));
+    delay(30);
+  }
+  motorController.Stop();
+  delay(1000);
   motorController.Disable();
-  
-  delay(5000);
+  delay(3000);
 }

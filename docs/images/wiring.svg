@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
+  <title id="title">Arduino Uno to BTS7960 module wiring</title>
+  <desc id="desc">D8 connects to both enable inputs, D9 to LPWM, D10 to RPWM, 5V to logic VCC and ground to logic GND. An external motor supply connects to B plus and B minus. The motor connects to M plus and M minus. Grounds are common.</desc>
+  <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#dce7f3}.pin{font-family:Consolas,monospace;font-size:17px}.note{font-size:15px;fill:#a6bcd2}.wire{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
+  <rect width="1100" height="680" rx="24" fill="#0e1929"/>
+  <text x="40" y="51" font-size="27" font-weight="700">Shared enable: Arduino Uno + BTS7960 module</text>
+  <text x="40" y="82" class="note">Logical connections only. Match your module labels; header order varies.</text>
+  <rect x="50" y="124" width="230" height="405" rx="20" fill="#174259" stroke="#36768a"/>
+  <text x="78" y="171" font-size="25" font-weight="700">Arduino Uno</text>
+  <text x="78" y="199" class="note">USB / board power</text>
+  <g class="pin" text-anchor="end"><text x="253" y="255">D8</text><text x="253" y="345">D9 ~</text><text x="253" y="395">D10 ~</text><text x="253" y="445">5V</text><text x="253" y="495">GND</text></g>
+  <rect x="530" y="124" width="245" height="405" rx="20" fill="#25344c" stroke="#576a84"/>
+  <text x="554" y="170" font-size="25" font-weight="700">BTS7960</text>
+  <text x="554" y="198" class="note">Dual half-bridge module</text>
+  <g class="pin"><text x="550" y="255">L_EN</text><text x="550" y="300">R_EN</text><text x="550" y="345">LPWM</text><text x="550" y="395">RPWM</text><text x="550" y="445">VCC</text><text x="550" y="495">GND</text></g>
+  <g class="pin" text-anchor="end"><text x="753" y="255">M+</text><text x="753" y="300">M-</text><text x="753" y="445">B+</text><text x="753" y="495">B-</text></g>
+  <path class="wire" d="M280 250H530M415 250V295H530" stroke="#a3b6ff"/>
+  <circle cx="415" cy="250" r="5" fill="#a3b6ff"/>
+  <path class="wire" d="M280 340H530" stroke="#48d5b3"/>
+  <path class="wire" d="M280 390H530" stroke="#ffc36a"/>
+  <path class="wire" d="M280 440H530" stroke="#ff8c9b"/>
+  <path class="wire" d="M280 490H530M355 490V560H820V490H775M820 490H884" stroke="#9badc1"/>
+  <circle cx="355" cy="490" r="5" fill="#9badc1"/><circle cx="820" cy="490" r="5" fill="#9badc1"/>
+  <path class="wire" d="M775 250H885V245H911M775 295H885V305H911" stroke="#ffc36a"/>
+  <circle cx="954" cy="275" r="53" fill="#1c2b40" stroke="#ffc36a" stroke-width="3"/>
+  <text x="954" y="289" text-anchor="middle" font-size="38" fill="#ffc36a">M</text>
+  <text x="954" y="357" text-anchor="middle" class="note">DC motor</text>
+  <rect x="884" y="405" width="175" height="112" rx="14" fill="#263247" stroke="#576a84"/>
+  <text x="970" y="430" text-anchor="middle" class="note">Motor supply</text>
+  <text x="905" y="458" class="pin">+</text><text x="905" y="498" class="pin">-</text>
+  <text x="962" y="484" class="note">External DC</text>
+  <path class="wire" d="M775 440H855V450H884" stroke="#ff8c9b"/>
+  <text x="40" y="605" class="note">Motor power goes to B+ / B-. Logic power goes to VCC / GND. Keep all grounds common.</text>
+  <text x="40" y="634" class="note">Never power the motor from an Arduino pin or its 5V rail. Choose supply, fuse and wiring for your motor.</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "BTS7960",
+  "version": "1.0.1",
+  "description": "Direction, 8-bit PWM duty, braking and enable control for BTS7960 DC motor H-bridge modules.",
+  "keywords": ["motor", "bts7960", "h-bridge", "pwm"],
+  "authors": [{"name": "Luis Llamas", "url": "https://www.luisllamas.es"}],
+  "repository": {"type": "git", "url": "https://github.com/luisllamasbinaburo/Arduino-BTS7960.git"},
+  "license": "Apache-2.0",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "headers": "BTS7960.h"
+}

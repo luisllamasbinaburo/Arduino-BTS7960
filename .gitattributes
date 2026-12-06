@@ -1,0 +1,6 @@
+* text=auto
+*.h text eol=lf
+*.cpp text eol=lf
+*.ino text eol=lf
+*.svg text eol=lf
+*.csv text eol=lf
