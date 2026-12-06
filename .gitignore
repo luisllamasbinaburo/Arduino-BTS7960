@@ -1,0 +1,10 @@
+build/
+.build/
+.vs/
+.vscode/
+__vm/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+__pycache__/

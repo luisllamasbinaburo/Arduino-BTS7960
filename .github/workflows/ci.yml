@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Host tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Configure tests
+        run: cmake -S extras/test -B build/test
+      - name: Build tests
+        run: cmake --build build/test --config Release
+      - name: Run tests
+        run: ctest --test-dir build/test -C Release --output-on-failure
+      - name: Configure simulator
+        run: cmake -S tools/simulator -B build/simulator
+      - name: Build simulator
+        run: cmake --build build/simulator --config Release
+      - name: Regenerate signal assets (Linux)
+        if: runner.os == 'Linux'
+        run: ./build/simulator/bts7960_simulator docs/images
+      - name: Regenerate signal assets (Windows)
+        if: runner.os == 'Windows'
+        run: ./build/simulator/Release/bts7960_simulator.exe docs/images
+      - name: Check generated assets
+        run: git diff --exit-code -- docs/images/signals.svg docs/images/signals.csv
+      - name: Check documentation
+        run: python tools/check_docs.py
+
+  arduino:
+    name: Examples (${{ matrix.board }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: Uno
+            fqbn: arduino:avr:uno
+            platform: arduino:avr
+            index: https://downloads.arduino.cc/packages/package_index.json
+            sketches: '["examples", "build/QuickStart"]'
+          - board: ESP8266 NodeMCU
+            fqbn: esp8266:esp8266:nodemcuv2
+            platform: esp8266:esp8266
+            index: https://arduino.esp8266.com/stable/package_esp8266com_index.json
+            sketches: '["examples"]'
+          - board: ESP32 Dev Module
+            fqbn: esp32:esp32:esp32
+            platform: esp32:esp32
+            index: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+            sketches: '["examples"]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Extract the README quick start
+        run: python tools/check_docs.py --export-sketch build/QuickStart
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.fqbn }}
+          platforms: |
+            - name: ${{ matrix.platform }}
+              source-url: ${{ matrix.index }}
+          libraries: |
+            - source-path: ./
+          sketch-paths: ${{ matrix.sketches }}
+          cli-compile-flags: |
+            - --warnings=all

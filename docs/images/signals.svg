@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570" role="img" aria-labelledby="title desc">
+<title id="title">BTS7960 GPIO command sequence</title>
+<desc id="desc">The real library drives left PWM at 128, brakes, drives right PWM at 192, brakes and disables the bridge. Lines show commanded duty, not motor speed or PWM carrier pulses.</desc>
+<style>
+text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#dce7f3}
+.small{font-size:13px;fill:#93a9bf}.label{font-size:15px;font-weight:600}
+.cursor{animation:scan 12s linear infinite}@keyframes scan{to{transform:translateX(850px)}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+<rect width="1100" height="570" rx="24" fill="#0e1929"/>
+<text x="40" y="53" font-size="28" font-weight="700">From commands to pin signals</text>
+<text x="40" y="82" class="small">Recorded from src/BTS7960.cpp with a host Arduino HAL</text>
+<rect x="40" y="106" width="1020" height="307" rx="16" fill="#162438"/>
+<text x="64" y="180.000" class="label">EN (both)</text>
+<text x="64" y="201.000" class="small">LOW / HIGH</text>
+<path d="M190 205.000H1040 M190 153.000H1040" stroke="#2b3c52" fill="none"/>
+<path d="M190 205.000H190.000V205.000H331.662V153.000H898.338V205.000H1040" stroke="#a3b6ff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="64" y="270.000" class="label">L_PWM</text>
+<text x="64" y="291.000" class="small">duty 0..255</text>
+<path d="M190 295.000H1040 M190 243.000H1040" stroke="#2b3c52" fill="none"/>
+<path d="M190 295.000H190.000V295.000H331.676V268.898H473.338V295.000H615.000V295.000H756.676V295.000H1040" stroke="#48d5b3" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="64" y="360.000" class="label">R_PWM</text>
+<text x="64" y="381.000" class="small">duty 0..255</text>
+<path d="M190 385.000H1040 M190 333.000H1040" stroke="#2b3c52" fill="none"/>
+<path d="M190 385.000H190.000V385.000H331.662V385.000H473.338V385.000H615.014V345.847H756.676V385.000H1040" stroke="#ffc36a" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M190.000 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path d="M331.676 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path d="M473.338 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path d="M615.014 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path d="M756.676 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path d="M898.338 130V402" stroke="#40516a" stroke-dasharray="3 6" opacity=".6"/>
+<path class="cursor" d="M190 125V403" stroke="#ffffff" opacity=".55" stroke-width="2"/>
+<rect x="40.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="52.000" y="458" class="label">Coast</text>
+<text x="52.000" y="482" class="small">EN 0 / L 0 / R 0</text>
+<rect x="212.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="224.000" y="458" class="label">Left 50%</text>
+<text x="224.000" y="482" class="small">EN 1 / L 128 / R 0</text>
+<rect x="384.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="396.000" y="458" class="label">Brake</text>
+<text x="396.000" y="482" class="small">EN 1 / L 0 / R 0</text>
+<rect x="556.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="568.000" y="458" class="label">Right 75%</text>
+<text x="568.000" y="482" class="small">EN 1 / L 0 / R 192</text>
+<rect x="728.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="740.000" y="458" class="label">Brake</text>
+<text x="740.000" y="482" class="small">EN 1 / L 0 / R 0</text>
+<rect x="900.000" y="432" width="158.000" height="77" rx="10" fill="#1b2c42"/>
+<text x="912.000" y="458" class="label">Coast</text>
+<text x="912.000" y="482" class="small">EN 0 / L 0 / R 0</text>
+<text x="40" y="545" class="small">Each phase lasts 1 s. The 100 us direction interval is included in the trace. Duty is not motor speed.</text>
+</svg>

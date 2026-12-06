@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+  <title id="title">BTS7960 Arduino library</title>
+  <desc id="desc">Direction, PWM duty, brake and coast. Three control pins and five methods for a DC motor H-bridge.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122b42"/><stop offset="1" stop-color="#0c1525"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#344b65" stroke-opacity=".25"/></pattern>
+  </defs>
+  <rect width="1100" height="300" rx="24" fill="url(#bg)"/>
+  <rect width="1100" height="300" rx="24" fill="url(#grid)"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="48" y="59" fill="#48d5b3" font-size="15" font-weight="700" letter-spacing="3">ARDUINO MOTOR CONTROL</text>
+    <text x="44" y="143" fill="#f1f6fc" font-size="78" font-weight="750">BTS7960</text>
+    <text x="48" y="187" fill="#b7cbdf" font-size="22">Direction. PWM duty. Brake. Coast.</text>
+    <rect x="48" y="220" width="389" height="40" rx="10" fill="#20384e"/>
+    <text x="67" y="246" fill="#8fe8d2" font-size="17" font-family="Consolas,monospace">motorController.TurnLeft(128);</text>
+    <g transform="translate(648 48)">
+      <rect x="0" y="17" width="188" height="173" rx="18" fill="#23384f" stroke="#4b657e"/>
+      <text x="94" y="62" text-anchor="middle" fill="#f1f6fc" font-size="23" font-weight="700">H-BRIDGE</text>
+      <path d="M-34 91H38V112H76V91H114V112H150" fill="none" stroke="#48d5b3" stroke-width="4" stroke-linejoin="round"/>
+      <text x="94" y="157" text-anchor="middle" fill="#a4b9ce" font-size="16">EN / L_PWM / R_PWM</text>
+      <path d="M188 85H244M188 124H244" stroke="#ffc36a" stroke-width="4"/>
+      <circle cx="286" cy="105" r="46" fill="#16283b" stroke="#ffc36a" stroke-width="3"/>
+      <text x="286" y="117" text-anchor="middle" fill="#ffc36a" font-size="35" font-weight="700">M</text>
+      <text x="170" y="219" text-anchor="middle" fill="#a4b9ce" font-size="15">Three pins. Five methods. No dependencies.</text>
+    </g>
+  </g>
+</svg>
